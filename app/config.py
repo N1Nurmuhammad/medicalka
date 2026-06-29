@@ -26,6 +26,14 @@ DATABASE_URL: str = os.environ.get(
 # All endpoints are served under this versioned prefix (e.g. /api/v1/auth/login).
 API_V1_STR: str = "/api/v1"
 
+# --- database connection pool ---
+# Sized for concurrency: handlers can hold a connection across a slow bcrypt
+# hash, so the pool must cover peak concurrent requests. pool_size + max_overflow
+# must stay under Postgres' max_connections (default 100) across all app workers.
+DB_POOL_SIZE: int = int(os.environ.get("DB_POOL_SIZE", "20"))
+DB_MAX_OVERFLOW: int = int(os.environ.get("DB_MAX_OVERFLOW", "30"))
+DB_POOL_TIMEOUT: int = int(os.environ.get("DB_POOL_TIMEOUT", "30"))
+
 # --- auth / JWT ---
 JWT_SECRET: str = os.environ.get("JWT_SECRET", "change-me-in-env")
 JWT_ALGORITHM: str = os.environ.get("JWT_ALGORITHM", "HS256")
