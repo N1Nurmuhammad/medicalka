@@ -1,0 +1,26 @@
+# secrets / env
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# local db artifacts
+*.sqlite3
+test.db
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# assistant tooling + task spec (not part of the deliverable)
+.claude/
+*.docx
